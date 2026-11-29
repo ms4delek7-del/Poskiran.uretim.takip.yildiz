@@ -17,6 +17,9 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- PDF Rapor Dışa Aktarım Kütüphanesi -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -262,8 +265,8 @@
       </p>
       <div class="space-y-2.5">
         <button onclick="archiveAndResetDay(true)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Önce JSON Arşiv İndir, Sonra Saatleri Sıfırla</span>
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Tüm Günü PDF Olarak İndir ve Sıfırla</span>
         </button>
         <button onclick="archiveAndResetDay(false)" class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
@@ -1184,9 +1187,61 @@
 
     window.openResetModal = () => openModal('resetModal');
 
+    function downloadFullDayPdfReport() {
+      try {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const dateStr = new Date().toLocaleDateString('tr-TR');
+        const timeStr = new Date().toLocaleTimeString('tr-TR');
+
+        let y = 16;
+        pdf.setFontSize(14);
+        pdf.text('POSKIRAN KONFEKSIYON - TUM GUN URETIM RAPORU', 12, y);
+        y += 6;
+        pdf.setFontSize(9);
+        pdf.text(`Tarih: ${dateStr}  |  Saat: ${timeStr}  |  Senkron Kodu: ${appState.roomCode}`, 12, y);
+        y += 8;
+
+        for (const deptKey of Object.keys(DEPARTMENTS)) {
+          const dept = DEPARTMENTS[deptKey];
+          const totals = calculateDeptTotals(deptKey);
+          const rows = appState.departments[deptKey] || [];
+
+          if (y > 245) {
+            pdf.addPage();
+            y = 16;
+          }
+
+          pdf.setFontSize(11);
+          pdf.text(`${dept.code} (${dept.fullName}) - Hedef: ${totals.totalTarget} | Uretilen: ${totals.totalActual} | Fark: ${formatDiffDisplay(totals.diff, totals.pct)}`, 12, y);
+          y += 5;
+
+          pdf.setFontSize(8.5);
+          rows.forEach((r) => {
+            if (y > 278) {
+              pdf.addPage();
+              y = 16;
+            }
+            const rm = calculateRowMetrics(r);
+            const pName = (r.name || 'ISIMSIZ').slice(0, 26);
+            const pOp = (r.operation || '-').slice(0, 20);
+            pdf.text(`  * ${pName} | ${pOp} | Hedef: ${rm.totalTarget} | Adet: ${rm.totalActual} | Fark: ${formatDiffDisplay(rm.diff, rm.pct)}`, 12, y);
+            y += 4.5;
+          });
+          y += 4;
+        }
+
+        const stamp = new Date().toISOString().slice(0, 10);
+        pdf.save(`POSKIRAN_TUM_GUN_URETIM_${stamp}.pdf`);
+      } catch (err) {
+        console.error('PDF olusturma hatasi:', err);
+        showToast('PDF raporu olusturulurken hata olustu.', true);
+      }
+    }
+
     window.archiveAndResetDay = (downloadFirst) => {
       if (downloadFirst) {
-        downloadJsonBackup();
+        downloadFullDayPdfReport();
       }
       for (const key of Object.keys(appState.departments)) {
         appState.departments[key].forEach(row => {
@@ -1198,7 +1253,7 @@
       closeModal('resetModal');
       renderAll();
       scheduleCloudSave();
-      showToast(downloadFirst ? 'Arşiv indirildi ve yeni gün için saatler sıfırlandı.' : 'Tüm bölümlerin saatlik verileri sıfırlandı.');
+      showToast(downloadFirst ? 'Tum gun PDF olarak indirildi ve saatler sifirlandi.' : 'Tum bolumlerin saatlik verileri sifirlandi.');
     };
 
     // --- 8. ODA KODU & YEDEKLEME / AKTARIM ---
