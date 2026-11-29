@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="POSKIRAN Üretim" />
   <title>POSKIRAN KONFEKSİYON — Üretim Takip Sistemi</title>
   
   <!-- Tailwind CSS -->
@@ -15,7 +12,7 @@
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -31,7 +28,6 @@
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    /* Tablo Hücre Odak ve Input Düzenlemeleri */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -43,9 +39,7 @@
     .cell-input:focus {
       outline: 2px solid #2563eb;
       outline-offset: -2px;
-      background-color: #eff6ff;
     }
-    /* Yatay kaydırma çubuğu zarif görünüm */
     .table-scroll::-webkit-scrollbar {
       height: 10px;
       width: 10px;
@@ -61,7 +55,6 @@
     .table-scroll::-webkit-scrollbar-thumb:hover {
       background: #64748b;
     }
-    /* Yapışkan İlk Sütunlar (Masaüstü ve Geniş Ekranlarda Kolay Giriş) */
     @media (min-width: 768px) {
       .sticky-col-1 {
         position: sticky;
@@ -80,63 +73,54 @@
 
   <!-- ÜST KURUMSAL BAŞLIK (HEADER) -->
   <header class="bg-slate-900 text-white shadow-lg border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="max-w-[1650px] mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         
-        <!-- Sol: Marka, Başlık ve Tarih -->
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shrink-0">
-              <i data-lucide="factory" class="w-6 h-6 text-white"></i>
-            </div>
-            <div>
-              <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-white">
-                POSKIRAN KONFEKSİYON <span class="text-emerald-400 hidden sm:inline">—</span> <span class="block sm:inline text-slate-300 font-semibold text-xs sm:text-lg">ÜRETİM TAKİP SİSTEMİ</span>
-              </h1>
-              <div class="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-slate-400">
-                <span class="inline-flex items-center gap-1 font-medium text-slate-200">
-                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400"></i>
-                  <span id="currentDateDisplay">Yükleniyor...</span>
-                </span>
-                <span class="text-slate-600">•</span>
-                <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 font-medium">
-                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="syncDot"></span>
-                  <span id="syncText">Bağlanıyor...</span>
-                </span>
-              </div>
+        <!-- Sol: Marka, Başlık, Tarih ve Bulut Senkron Durumu -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="factory" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-white">
+              POSKIRAN KONFEKSİYON <span class="text-emerald-400 hidden sm:inline">—</span> <span class="block sm:inline text-slate-300 font-semibold text-xs sm:text-lg">ÜRETİM TAKİP ANA UYGULAMASI</span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-400">
+              <span class="inline-flex items-center gap-1 font-medium text-slate-200">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span id="currentDateDisplay">Yükleniyor...</span>
+              </span>
+              <span class="text-slate-600">•</span>
+              <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="syncDot"></span>
+                <span id="syncText">Bulut Bağlanıyor...</span>
+              </span>
             </div>
           </div>
-
-          <!-- Mobil PWA Butonu -->
-          <button id="pwaInstallBtnMobile" onclick="triggerPWAInstall()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold shadow transition">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Uygulamayı Ekle</span>
-          </button>
         </div>
 
-        <!-- Sağ: Senkronizasyon Oda Kodu & Aksiyon Butonları -->
+        <!-- Sağ: Senkronizasyon Oda Kodu, Şimdi Eşitle ve Yedekleme -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Tesis / Oda Kodu Göstergesi (Anlık Takip ile Eşleşme İçin) -->
-          <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+          <div class="flex items-center bg-slate-800/95 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
             <span class="text-slate-400 mr-1.5 hidden sm:inline">Senkron Kodu:</span>
-            <input id="roomCodeInput" type="text" value="POSKIRAN-ANA" maxlength="20"
+            <input id="roomCodeInput" type="text" value="POSKIRAN-ANA" maxlength="24"
               class="bg-transparent font-mono-num font-bold text-emerald-400 w-28 sm:w-32 focus:outline-none uppercase"
-              title="Anlık Takip ekranıyla aynı kodu girerek verileri eşleştirin" />
-            <button onclick="applyRoomCode()" class="ml-1 px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-[11px] font-semibold transition" title="Kodu Uygula">
+              title="Anlık Takip ve Tamir Tab. uygulamalarıyla aynı senkron kodunu kullanın" />
+            <button onclick="applyRoomCode()" class="ml-1 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-[11px] font-bold transition cursor-pointer" title="Kodu Uygula">
               Bağla
             </button>
           </div>
 
-          <!-- JSON / Kod Yedekleme & Paylaşım -->
-          <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition" title="Veri Yedekle veya Başka Cihaza Aktar">
-            <i data-lucide="share-2" class="w-4 h-4 text-sky-400"></i>
-            <span>Yedek / Aktar</span>
+          <!-- Manuel Anında Eşitleme Butonu -->
+          <button id="manualSyncBtn" onclick="forceSyncNow()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer" title="Verileri Buluta Şimdi Gönder ve Eşitle">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="syncSpinIcon"></i>
+            <span>Şimdi Eşitle</span>
           </button>
 
-          <!-- Masaüstü PWA Kurulum Butonu -->
-          <button id="pwaInstallBtnDesktop" onclick="triggerPWAInstall()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold shadow-sm transition">
-            <i data-lucide="smartphone" class="w-4 h-4"></i>
-            <span>Uygulamayı Cihaza Ekle</span>
+          <!-- JSON / Kod Yedekleme & Paylaşım -->
+          <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer" title="Veri Yedekle veya Başka Cihaza Aktar">
+            <i data-lucide="share-2" class="w-4 h-4 text-sky-400"></i>
+            <span>Yedek / Aktar</span>
           </button>
         </div>
       </div>
@@ -144,7 +128,7 @@
   </header>
 
   <!-- ANA İÇERİK -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-2 sm:px-6 py-4 space-y-4">
+  <main class="flex-1 max-w-[1650px] w-full mx-auto px-2 sm:px-6 py-4 space-y-4">
 
     <!-- BÖLÜM SEKMELERİ (Excel Sekmeleriyle Birebir Renkli) & HIZLI ÖZET -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3">
@@ -157,12 +141,12 @@
 
         <!-- Sağ İşlem Butonları -->
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="addNewPersonnelRow()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <button onclick="addNewPersonnelRow()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
             <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
             <span>Yeni Personel Ekle</span>
           </button>
 
-          <button onclick="openResetModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold transition">
+          <button onclick="openResetModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold transition cursor-pointer">
             <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-600"></i>
             <span>Günü Sıfırla / Arşivle</span>
           </button>
@@ -178,7 +162,9 @@
               <h2 id="activeDeptTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">KMR B.</h2>
               <span id="activeDeptSubtitle" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Kemer Bölümü</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Hücrelere dokunarak veya <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-[10px] font-mono">Tab</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-[10px] font-mono">Enter</kbd> tuşlarıyla hızlı saatlik adet girişi yapabilirsiniz.</p>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Saat kutucukları <strong class="text-slate-700">SAATLİK HEDEF</strong> altındaysa <span class="text-red-600 font-bold">kırmızı</span>, eşit veya üstündeyse <span class="text-emerald-600 font-bold">yeşil</span> görünür.
+            </p>
           </div>
         </div>
 
@@ -193,7 +179,7 @@
             <div id="statTotalActual" class="text-base sm:text-lg font-extrabold font-mono-num text-blue-700">0</div>
           </div>
           <div id="statDiffCard" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-center transition-colors">
-            <div class="text-[11px] font-semibold uppercase" id="statDiffLabel">Fark / Oran</div>
+            <div class="text-[11px] font-semibold uppercase" id="statDiffLabel">Fark / Kalan</div>
             <div id="statTotalDiff" class="text-base sm:text-lg font-extrabold font-mono-num">0 (%0)</div>
           </div>
         </div>
@@ -202,13 +188,13 @@
 
     <!-- ÜRETİM VERİ GİRİŞ TABLOSU (EXCEL BİREBİR YAPI) -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="table-scroll overflow-x-auto max-h-[calc(100vh-300px)]">
+      <div class="table-scroll overflow-x-auto max-h-[calc(100vh-290px)]">
         <table class="w-full border-collapse text-left text-xs sm:text-sm" id="productionTable">
           <thead class="sticky top-0 z-20 shadow-sm">
             <tr id="tableHeaderRow" class="text-white font-bold uppercase tracking-wider text-[11px] sm:text-xs">
               <th class="sticky-col-1 px-3 py-3 border-r border-white/20 min-w-[170px] bg-inherit">PERSONEL ADI</th>
-              <th class="sticky-col-2 px-3 py-3 border-r border-white/20 min-w-[165px] bg-inherit">BÖLÜM / OPERASYON</th>
-              <th class="px-2 py-3 border-r border-white/20 text-center min-w-[92px] bg-black/15">SAATLİK<br/>ADET</th>
+              <th class="sticky-col-2 px-3 py-3 border-r border-white/20 min-w-[165px] bg-inherit">BÖLÜM</th>
+              <th class="px-2 py-3 border-r border-white/20 text-center min-w-[96px] bg-black/20">SAATLİK<br/>HEDEF</th>
               <th class="px-1.5 py-3 border-r border-white/20 text-center min-w-[78px]">07:30<br/>08:30</th>
               <th class="px-1.5 py-3 border-r border-white/20 text-center min-w-[78px]">08:30<br/>09:30</th>
               <th class="px-1.5 py-3 border-r border-white/20 text-center min-w-[78px]">09:45<br/>10:45</th>
@@ -220,7 +206,7 @@
               <th class="px-1.5 py-3 border-r border-white/20 text-center min-w-[78px]">17:00<br/>18:00</th>
               <th class="px-2 py-3 border-r border-white/20 text-center min-w-[96px] bg-slate-900/40">TOPLAM<br/>HEDEF</th>
               <th class="px-2 py-3 border-r border-white/20 text-center min-w-[96px] bg-slate-900/40">ADET<br/>TOPLAM</th>
-              <th class="px-3 py-3 border-r border-white/20 text-center min-w-[130px] bg-slate-900/60">FARK / DURUM</th>
+              <th class="px-3 py-3 border-r border-white/20 text-center min-w-[135px] bg-slate-900/60">FARK / KALAN</th>
               <th class="px-2 py-3 text-center w-11 bg-slate-900/60" title="Satırı Sil">SİL</th>
             </tr>
           </thead>
@@ -238,7 +224,7 @@
                   <span id="footerPersonCount" class="text-xs font-normal text-slate-400">0 Personel</span>
                 </div>
               </td>
-              <td id="footHourlySum" class="px-2 py-3.5 border-r border-slate-700 text-center font-mono-num text-slate-300">0</td>
+              <td id="footHourlySum" class="px-2 py-3.5 border-r border-slate-700 text-center font-mono-num text-amber-200">0</td>
               <td id="footSlot0" class="px-1.5 py-3.5 border-r border-slate-700 text-center font-mono-num text-slate-200">0</td>
               <td id="footSlot1" class="px-1.5 py-3.5 border-r border-slate-700 text-center font-mono-num text-slate-200">0</td>
               <td id="footSlot2" class="px-1.5 py-3.5 border-r border-slate-700 text-center font-mono-num text-slate-200">0</td>
@@ -259,7 +245,7 @@
 
   </main>
 
-  <!-- BİLDİRİM TOAST MESAJI (alert() yerine) -->
+  <!-- BİLDİRİM TOAST MESAJI -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- MODAL 1: GÜNÜ SIFIRLA / ARŞİVLE -->
@@ -272,25 +258,25 @@
         <h3 class="text-lg font-extrabold text-slate-900">Günü Sıfırla / Arşivle</h3>
       </div>
       <p class="text-sm text-slate-600 leading-relaxed mb-4">
-        Bugünün üretim verilerini arşiv yedeği olarak indirebilir ve yeni iş günü için saatlik adetleri sıfırlayabilirsiniz. Personel isimleri ve saatlik hedefler korunur.
+        Bugünün üretim verilerini arşiv yedeği olarak indirebilir ve yeni iş günü için saatlik hedefler ile saatlik adetleri sıfırlayabilirsiniz. Personel isimleri ve bölümleri korunur.
       </p>
       <div class="space-y-2.5">
-        <button onclick="archiveAndResetDay(true)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <button onclick="archiveAndResetDay(true)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>Önce JSON Arşiv İndir, Sonra Saatleri Sıfırla</span>
         </button>
-        <button onclick="archiveAndResetDay(false)" class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <button onclick="archiveAndResetDay(false)" class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-          <span>Sadece Tüm Bölümlerin Saatlik Adetlerini Sıfırla</span>
+          <span>Sadece Tüm Bölümlerin Saatlerini Sıfırla</span>
         </button>
-        <button onclick="closeModal('resetModal')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+        <button onclick="closeModal('resetModal')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
           Vazgeç
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: SATIR SİLME ONAYI (confirm() yerine) -->
+  <!-- MODAL 2: SATIR SİLME ONAYI -->
   <div id="deleteRowModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
       <h3 class="text-lg font-extrabold text-slate-900 mb-2">Personel Satırını Sil</h3>
@@ -298,8 +284,8 @@
         <strong id="deleteTargetName" class="text-slate-900">Bu personeli</strong> listeden kaldırmak istediğinize emin misiniz?
       </p>
       <div class="flex gap-2.5">
-        <button onclick="closeModal('deleteRowModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">İptal</button>
-        <button onclick="confirmDeleteRow()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition">Evet, Sil</button>
+        <button onclick="closeModal('deleteRowModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">İptal</button>
+        <button onclick="confirmDeleteRow()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition cursor-pointer">Evet, Sil</button>
       </div>
     </div>
   </div>
@@ -309,7 +295,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-lg font-extrabold text-slate-900">Veri Yedekleme & Cihaz Aktarımı</h3>
-        <button onclick="closeModal('backupModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button onclick="closeModal('backupModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -324,18 +310,18 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyBackupText()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+          <button onclick="copyBackupText()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="copy" class="w-4 h-4"></i>
             <span>Kodu Kopyala</span>
           </button>
-          <button onclick="importFromTextarea()" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+          <button onclick="importFromTextarea()" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="upload" class="w-4 h-4"></i>
             <span>Yapıştırılanı Yükle</span>
           </button>
         </div>
 
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-          <button onclick="downloadJsonBackup()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5">
+          <button onclick="downloadJsonBackup()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="file-down" class="w-4 h-4"></i>
             <span>Dosya İndir (.json)</span>
           </button>
@@ -349,24 +335,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: PWA MANUEL KURULUM TALİMATI (Tarayıcı prompt desteklemezse) -->
-  <div id="pwaHelpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <div class="flex items-center gap-3 text-blue-600 mb-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
-          <i data-lucide="smartphone" class="w-5 h-5"></i>
-        </div>
-        <h3 class="text-lg font-extrabold text-slate-900">Cihaza Uygulama Olarak Ekle</h3>
-      </div>
-      <div class="text-sm text-slate-600 space-y-2.5 mb-5">
-        <p><strong>Android (Chrome):</strong> Sağ üstteki <strong>⋮ (Üç Nokta)</strong> menüsüne dokunun ve <strong>"Ana ekrana ekle"</strong> veya <strong>"Uygulamayı yükle"</strong> seçeneğini seçin.</p>
-        <p><strong>Masaüstü (Windows Chrome / Edge):</strong> Adres çubuğunun sağındaki <strong>Yükle (Bilgisayar/Artı)</strong> simgesine veya menüden <strong>"Uygulamayı Yükle"</strong> seçeneğine tıklayın.</p>
-      </div>
-      <button onclick="closeModal('pwaHelpModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm">Anladım</button>
-    </div>
-  </div>
-
-  <!-- FIREBASE & UYGULAMA MANTIĞI -->
+  <!-- FIREBASE & ÇOK KATMANLI GERÇEK ZAMANLI BULUT SENKRONİZASYON MANTIĞI -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -379,100 +348,174 @@
         code: 'KMR B.',
         fullName: 'Kemer Bölümü',
         color: '#00B050',
-        headerBg: 'bg-[#00B050]',
-        badgeBg: 'bg-emerald-100 text-emerald-900',
-        borderHex: '#00B050'
+        textColor: '#ffffff',
+        badgeBg: 'bg-emerald-100 text-emerald-900'
       },
       HZRLK: {
         id: 'HZRLK',
         code: 'HZRLK B.',
         fullName: 'Hazırlık Bölümü',
-        color: '#EAB308',
-        headerBg: 'bg-[#EAB308]',
-        badgeBg: 'bg-amber-100 text-amber-900',
-        borderHex: '#EAB308'
+        color: '#FFFF00',
+        textColor: '#0f172a',
+        badgeBg: 'bg-amber-100 text-amber-900'
       },
       MNTJ: {
         id: 'MNTJ',
         code: 'MNTJ B.',
         fullName: 'Montaj Bölümü',
-        color: '#EF4444',
-        headerBg: 'bg-[#EF4444]',
-        badgeBg: 'bg-red-100 text-red-900',
-        borderHex: '#EF4444'
+        color: '#FF0000',
+        textColor: '#ffffff',
+        badgeBg: 'bg-red-100 text-red-900'
       },
       UKP: {
         id: 'UKP',
         code: 'UKP B.',
         fullName: 'Ütü / Kalite / Paketleme',
         color: '#7030A0',
-        headerBg: 'bg-[#7030A0]',
-        badgeBg: 'bg-purple-100 text-purple-900',
-        borderHex: '#7030A0'
+        textColor: '#ffffff',
+        badgeBg: 'bg-purple-100 text-purple-900'
       }
     };
 
-    const TIME_SLOTS = [
-      "07:30 - 08:30",
-      "08:30 - 09:30",
-      "09:45 - 10:45",
-      "10:45 - 12:00",
-      "13:00 - 14:00",
-      "14:00 - 15:00",
-      "15:00 - 16:00",
-      "16:15 - 17:00",
-      "17:00 - 18:00"
-    ];
+    const ROOM_PREF_KEY = 'poskiran_active_room_code';
+    const LOCAL_PROD_KEY_PREFIX = 'poskiran_sync_';
+    const CLOUD_REST_BASE = 'https://kvdb.io/8p2G9n7xR4wQ1mK6vL3tY9'; // Yedek gerçek zamanlı REST KV bulut katmanı
 
-    // Varsayılan başlangıç verisi (Saatlik hedef ve toplam hedef 0 olarak başlar, düzenlenebilir)
-    function createDefaultState() {
+    function getSavedRoomCode() {
+      try {
+        const saved = localStorage.getItem(ROOM_PREF_KEY);
+        return (saved || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
+      } catch (e) {
+        return 'POSKIRAN-ANA';
+      }
+    }
+
+    function getProdStorageKey(room) {
+      const clean = (room || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
+      return `${LOCAL_PROD_KEY_PREFIX}${clean}_prod`;
+    }
+
+    function createDefaultState(roomCode = 'POSKIRAN-ANA') {
       return {
-        roomCode: 'POSKIRAN-ANA',
-        updatedAt: Date.now(),
+        roomCode,
+        updatedAt: 0,
         departments: {
           KMR: [
-            { id: 'kmr-1', name: 'AHMET YILMAZ', operation: 'KEMER TAKMA', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'kmr-2', name: 'MEHMET DEMİR', operation: 'KEMER UCU KAPAMA', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'kmr-3', name: 'AYŞE KAYA', operation: 'KÖPRÜ ÇAKMA', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+            { id: 'kmr-1', name: 'AHMET YILMAZ', operation: 'KEMER TAKMA', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'kmr-2', name: 'MEHMET DEMİR', operation: 'KEMER UCU KAPAMA', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'kmr-3', name: 'AYŞE KAYA', operation: 'KÖPRÜ ÇAKMA', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] }
           ],
           HZRLK: [
-            { id: 'hzr-1', name: 'FATMA ÇELİK', operation: 'ÖN CEP HAZIRLIK', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'hzr-2', name: 'ZEYNEP ŞAHİN', operation: 'FERMUAR PATI', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'hzr-3', name: 'MUSTAFA ÖZTÜRK', operation: 'ARKA CEP OVERLOK', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+            { id: 'hzr-1', name: 'FATMA ÇELİK', operation: 'ÖN CEP HAZIRLIK', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'hzr-2', name: 'ZEYNEP ŞAHİN', operation: 'FERMUAR PATI', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'hzr-3', name: 'MUSTAFA ÖZTÜRK', operation: 'ARKA CEP OVERLOK', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] }
           ],
           MNTJ: [
-            { id: 'mnt-1', name: 'ALİ CAN', operation: 'YAN ÇATMA', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'mnt-2', name: 'ELİF YILDIZ', operation: 'AĞ BİRLEŞTİRME', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'mnt-3', name: 'HASAN ARSLAN', operation: 'PAÇA BASKI', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+            { id: 'mnt-1', name: 'ALİ CAN', operation: 'YAN ÇATMA', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'mnt-2', name: 'ELİF YILDIZ', operation: 'AĞ BİRLEŞTİRME', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'mnt-3', name: 'HASAN ARSLAN', operation: 'PAÇA BASKI', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] }
           ],
           UKP: [
-            { id: 'ukp-1', name: 'MERYEM DOĞAN', operation: 'ARA / SON ÜTÜ', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'ukp-2', name: 'HÜSEYİN KURT', operation: 'KALİTE KONTROL', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-            { id: 'ukp-3', name: 'EMİNE AYDIN', operation: 'ETİKET & PAKET', hourlyTarget: 0, manualTotalTarget: null, slots: [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+            { id: 'ukp-1', name: 'MERYEM DOĞAN', operation: 'ARA / SON ÜTÜ', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'ukp-2', name: 'HÜSEYİN KURT', operation: 'KALİTE KONTROL', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] },
+            { id: 'ukp-3', name: 'EMİNE AYDIN', operation: 'ETİKET & PAKET', hourlyTarget: 0, manualTotalTarget: null, slots: [null, null, null, null, null, null, null, null, null] }
           ]
         }
       };
     }
 
+    function loadLocalState(roomCode) {
+      try {
+        const raw = localStorage.getItem(getProdStorageKey(roomCode));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.departments) return null;
+        return {
+          roomCode,
+          updatedAt: Number(parsed.updatedAt) || 0,
+          departments: normalizeDepartments(parsed.departments)
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(getProdStorageKey(appState.roomCode), JSON.stringify({
+          roomCode: appState.roomCode,
+          updatedAt: appState.updatedAt,
+          production: appState.departments,
+          departments: appState.departments
+        }));
+      } catch (e) {}
+    }
+
     // --- 2. UYGULAMA DURUMU (STATE) ---
-    let appState = createDefaultState();
+    const initialRoom = getSavedRoomCode();
+    let appState = loadLocalState(initialRoom) || createDefaultState(initialRoom);
     let activeDept = 'KMR';
     let rowIdToDelete = null;
     let db = null;
     let auth = null;
     let currentUser = null;
     let unsubscribeSnapshot = null;
+    let cloudPollInterval = null;
     let saveDebounceTimer = null;
     let isRemoteUpdate = false;
-    let deferredPrompt = null;
+    let lastPushedAt = 0;
+    let broadcastChannel = null;
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'poskiran-konfeksiyon-prod';
 
-    // --- 3. FIREBASE BULUT SENKRONİZASYONU ---
+    function setupBroadcastChannel() {
+      if (typeof BroadcastChannel === 'undefined') return;
+      if (broadcastChannel) broadcastChannel.close();
+      broadcastChannel = new BroadcastChannel('poskiran_sync_bus');
+      broadcastChannel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg || msg.type !== 'PROD_UPDATE') return;
+        if (msg.roomCode !== appState.roomCode) return;
+        if ((Number(msg.updatedAt) || 0) <= (Number(appState.updatedAt) || 0)) return;
+        applyIncomingDepartments(msg.departments, msg.updatedAt, 'Sekme Senkron Aktif');
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === getProdStorageKey(appState.roomCode) && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          const remoteTs = Number(parsed.updatedAt) || 0;
+          if (remoteTs > (Number(appState.updatedAt) || 0) && (parsed.production || parsed.departments)) {
+            applyIncomingDepartments(parsed.production || parsed.departments, remoteTs, 'Yerel Senkron Aktif');
+          }
+        } catch (err) {}
+      }
+    });
+
+    function applyIncomingDepartments(rawDepts, remoteTs, sourceLabel = 'Bulut Senkron Aktif') {
+      const activeEl = document.activeElement;
+      const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') && activeEl.id !== 'roomCodeInput';
+
+      isRemoteUpdate = true;
+      appState.departments = normalizeDepartments(rawDepts);
+      appState.updatedAt = Number(remoteTs) || Date.now();
+      saveLocalState();
+      if (!isTyping) {
+        renderAll();
+      }
+      isRemoteUpdate = false;
+      updateSyncUI('online', `${sourceLabel} • Son Eşitleme: ${formatTimeNow()}`);
+    }
+
+    // --- 3. GERÇEK ZAMANLI BULUT SENKRONİZASYONU (FIRESTORE + REST KV YEDEK KATMAN) ---
     async function initCloudSync() {
+      setupBroadcastChannel();
+      startRestCloudPolling(appState.roomCode);
+
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          updateSyncUI('offline', 'Yerel Mod (Çevrimdışı)');
+          await pullFromRestCloud(appState.roomCode, true);
           return;
         }
         const firebaseConfig = JSON.parse(__firebase_config);
@@ -487,78 +530,170 @@
         }
 
         currentUser = auth.currentUser;
-        if (!currentUser) {
-          updateSyncUI('offline', 'Oturum Açılamadı');
-          return;
+        if (currentUser) {
+          subscribeToFirestoreRoom(appState.roomCode);
         }
-
-        subscribeToRoom(appState.roomCode);
       } catch (err) {
-        console.error('Senkronizasyon başlatma hatası:', err);
-        updateSyncUI('offline', 'Çevrimdışı Çalışıyor');
+        console.warn('Firestore kullanılamıyor, REST bulut katmanı devrede:', err);
+        await pullFromRestCloud(appState.roomCode, true);
       }
     }
 
-    function getRoomDocRef(roomCode) {
-      const cleanCode = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      return doc(db, 'artifacts', appId, 'public', 'data', 'poskiran_production', cleanCode || 'POSKIRAN-ANA');
+    function getFirestoreProdDocRef(roomCode) {
+      const cleanCode = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
+      // Tamir Tab. (_repair) ile çakışmaması için ayrı yol: poskiran_sync_{room}_prod
+      return doc(db, 'artifacts', appId, 'public', 'data', 'poskiran_sync_prod', `poskiran_sync_${cleanCode}_prod`);
     }
 
-    function subscribeToRoom(roomCode) {
+    function subscribeToFirestoreRoom(roomCode) {
       if (!db || !currentUser) return;
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
-      }
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
 
-      updateSyncUI('syncing', 'Senkronize Ediliyor...');
-      const docRef = getRoomDocRef(roomCode);
+      updateSyncUI('syncing', 'Bulut Eşitleniyor...');
+      const docRef = getFirestoreProdDocRef(roomCode);
 
       unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
         if (snap.exists()) {
           const remoteData = snap.data();
-          if (remoteData && remoteData.departments) {
-            // Eğer kullanıcı şu anda bir inputa yazıyorsa odak bozulmasın diye kontrollü güncelle
-            isRemoteUpdate = true;
-            appState.departments = normalizeDepartments(remoteData.departments);
-            appState.updatedAt = remoteData.updatedAt || Date.now();
-            renderAll();
-            isRemoteUpdate = false;
+          const remoteDepts = remoteData?.production || remoteData?.departments;
+          const remoteTs = Number(remoteData?.updatedAt) || 0;
+
+          if (remoteDepts && remoteTs >= (Number(appState.updatedAt) || 0)) {
+            applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+          } else {
+            updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
           }
-          updateSyncUI('online', navigator.onLine ? 'Canlı Senkron (Aktif)' : 'Çevrimdışı Beklemede');
-        } else {
-          // Bulutta bu oda henüz yoksa mevcut başlangıç verisini buluta yaz
+        } else if ((Number(appState.updatedAt) || 0) > 0) {
           pushStateToCloud();
+        } else {
+          updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
         }
       }, (error) => {
-        console.error('Anlık dinleme hatası:', error);
-        updateSyncUI('offline', 'Bağlantı Kesildi');
+        console.warn('Firestore dinleme uyarısı, REST katmanı aktif:', error);
       });
     }
 
-    async function pushStateToCloud() {
-      if (!db || !currentUser || isRemoteUpdate) return;
-      updateSyncUI('syncing', 'Kaydediliyor...');
+    // Mobil veri <-> Wi-Fi arası farklı cihazlarda anında çalışan REST bulut katmanı
+    function getRestEndpoint(roomCode) {
+      const key = getProdStorageKey(roomCode);
+      return `${CLOUD_REST_BASE}/${encodeURIComponent(key)}`;
+    }
+
+    async function pushToRestCloud(payload) {
       try {
-        const docRef = getRoomDocRef(appState.roomCode);
-        appState.updatedAt = Date.now();
-        await setDoc(docRef, {
+        const res = await fetch(getRestEndpoint(payload.roomCode), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function pullFromRestCloud(roomCode, pushIfEmpty = false) {
+      if (!navigator.onLine) {
+        updateSyncUI('offline', 'Çevrimdışı (Yerel Önbellek)');
+        return false;
+      }
+      try {
+        const res = await fetch(`${getRestEndpoint(roomCode)}?t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const remoteDepts = data?.production || data?.departments;
+          const remoteTs = Number(data?.updatedAt) || 0;
+
+          if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
+            applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+            return true;
+          } else if (remoteDepts) {
+            updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+            return true;
+          }
+        } else if (res.status === 404 && pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
+          await pushStateToCloud();
+        }
+        updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function startRestCloudPolling(roomCode) {
+      if (cloudPollInterval) clearInterval(cloudPollInterval);
+      pullFromRestCloud(roomCode, false);
+      cloudPollInterval = setInterval(() => {
+        if (!document.hidden) {
+          pullFromRestCloud(appState.roomCode, false);
+        }
+      }, 2000);
+    }
+
+    async function pushStateToCloud() {
+      if (isRemoteUpdate) return;
+      const nowTs = Date.now();
+      appState.updatedAt = nowTs;
+      lastPushedAt = nowTs;
+      saveLocalState();
+
+      const payload = {
+        roomCode: appState.roomCode,
+        updatedAt: nowTs,
+        production: appState.departments
+      };
+
+      if (broadcastChannel) {
+        broadcastChannel.postMessage({
+          type: 'PROD_UPDATE',
           roomCode: appState.roomCode,
-          updatedAt: appState.updatedAt,
+          updatedAt: nowTs,
           departments: appState.departments
-        }, { merge: true });
-        updateSyncUI('online', 'Canlı Senkron (Güncel)');
-      } catch (err) {
-        console.error('Bulut kayıt hatası:', err);
-        updateSyncUI('offline', 'Kayıt Beklemede');
+        });
+      }
+
+      updateSyncUI('syncing', 'Buluta Gönderiliyor...');
+
+      const tasks = [pushToRestCloud(payload)];
+      if (db && currentUser) {
+        const docRef = getFirestoreProdDocRef(appState.roomCode);
+        tasks.push(
+          setDoc(docRef, payload, { merge: true }).then(() => true).catch(() => false)
+        );
+      }
+
+      const results = await Promise.all(tasks);
+      if (results.some(Boolean)) {
+        updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+      } else {
+        updateSyncUI('offline', 'Yerel Kayıt (Ağ Bekleniyor)');
       }
     }
 
     function scheduleCloudSave() {
+      saveLocalState();
       clearTimeout(saveDebounceTimer);
       updateSyncUI('syncing', 'Değişiklik İşleniyor...');
       saveDebounceTimer = setTimeout(() => {
         pushStateToCloud();
-      }, 350);
+      }, 280);
+    }
+
+    window.forceSyncNow = async () => {
+      const icon = document.getElementById('syncSpinIcon');
+      if (icon) icon.classList.add('animate-spin');
+      await pushStateToCloud();
+      await pullFromRestCloud(appState.roomCode, false);
+      if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 450);
+      showToast(`"${appState.roomCode}" odası bulut ile eşitlendi.`);
+    };
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
 
     function updateSyncUI(status, text) {
@@ -569,7 +704,7 @@
 
       label.textContent = text;
       dot.className = 'w-2 h-2 rounded-full';
-      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 font-medium';
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 font-semibold';
 
       if (status === 'online') {
         dot.classList.add('bg-emerald-400');
@@ -588,8 +723,14 @@
       pushStateToCloud();
     });
     window.addEventListener('offline', () => {
-      updateSyncUI('offline', 'İnternet Yok (Yerel)');
+      updateSyncUI('offline', 'İnternet Yok (Yerel Kayıt)');
     });
+
+    function normalizeSlotValue(v) {
+      if (v === null || v === undefined || v === '') return null;
+      const num = Number(v);
+      return Number.isFinite(num) && num >= 0 ? Math.floor(num) : null;
+    }
 
     function normalizeDepartments(rawDepts) {
       const result = {};
@@ -599,17 +740,17 @@
           id: row.id || `${key.toLowerCase()}-${Date.now()}-${idx}`,
           name: String(row.name ?? ''),
           operation: String(row.operation ?? ''),
-          hourlyTarget: Number(row.hourlyTarget) || 0,
+          hourlyTarget: Math.max(0, Number(row.hourlyTarget) || 0),
           manualTotalTarget: (row.manualTotalTarget === null || row.manualTotalTarget === undefined || row.manualTotalTarget === '')
             ? null
             : Math.max(0, Number(row.manualTotalTarget) || 0),
-          slots: Array.from({ length: 9 }, (_, i) => Number(row.slots?.[i]) || 0)
+          slots: Array.from({ length: 9 }, (_, i) => normalizeSlotValue(row.slots?.[i]))
         }));
       }
       return result;
     }
 
-    // --- 4. HESAPLAMA FORMÜLLERİ (EXCEL BİREBİR + MANUEL TOPLAM HEDEF DESTEĞİ) ---
+    // --- 4. HESAPLAMA FORMÜLLERİ & SAATLİK HEDEF RENKLENDİRME ---
     function getRowTotalTarget(row) {
       if (row.manualTotalTarget !== null && row.manualTotalTarget !== undefined && row.manualTotalTarget !== '') {
         return Math.max(0, Number(row.manualTotalTarget) || 0);
@@ -618,9 +759,8 @@
     }
 
     function calculateRowMetrics(row) {
-      const hourly = Number(row.hourlyTarget) || 0;
       const totalTarget = getRowTotalTarget(row);
-      const totalActual = row.slots.reduce((acc, val) => acc + (Number(val) || 0), 0);
+      const totalActual = row.slots.reduce((acc, val) => acc + (val !== null && val !== '' ? (Number(val) || 0) : 0), 0);
       const diff = totalActual - totalTarget;
       const pct = totalTarget > 0 ? Math.round((diff / totalTarget) * 100) : (totalActual > 0 ? 100 : 0);
       return { totalTarget, totalActual, diff, pct };
@@ -639,7 +779,7 @@
         totalTarget += m.totalTarget;
         totalActual += m.totalActual;
         row.slots.forEach((v, i) => {
-          slotSums[i] += Number(v) || 0;
+          slotSums[i] += (v !== null && v !== '' ? (Number(v) || 0) : 0);
         });
       });
 
@@ -663,8 +803,25 @@
       return `${sign}${diff} (${pctSign}%${pct})`;
     }
 
+    // Saatlik hedefe göre hücre renk stili (Boşsa beyaz, hedefin altındaysa kırmızı, eşit/üstündeyse yeşil)
+    function getSlotStyleClasses(slotVal, hourlyTarget) {
+      if (slotVal === null || slotVal === undefined || slotVal === '') {
+        return 'bg-white text-slate-900 border-slate-200';
+      }
+      const numVal = Number(slotVal) || 0;
+      const target = Number(hourlyTarget) || 0;
+      if (numVal < target) {
+        return 'bg-[#fee2e2] text-[#b91c1c] border-[#ef4444] font-extrabold';
+      }
+      return 'bg-[#dcfce7] text-[#15803d] border-[#22c55e] font-extrabold';
+    }
+
     // --- 5. ARAYÜZ RENDER İŞLEMLERİ ---
     function renderAll() {
+      const roomInp = document.getElementById('roomCodeInput');
+      if (roomInp && document.activeElement !== roomInp) {
+        roomInp.value = appState.roomCode;
+      }
       renderDepartmentTabs();
       renderActiveBanner();
       renderTable();
@@ -689,17 +846,18 @@
 
         btn.style.borderColor = isActive ? dept.color : '#e2e8f0';
         btn.style.backgroundColor = isActive ? dept.color : '#ffffff';
+        btn.style.color = isActive ? dept.textColor : '#1e293b';
         btn.className = `px-3.5 py-2.5 rounded-xl border-2 font-bold text-xs sm:text-sm flex items-center justify-between sm:justify-start gap-2.5 transition shadow-xs cursor-pointer ${
-          isActive ? 'text-white shadow-md scale-[1.01]' : 'text-slate-800 hover:bg-slate-50'
+          isActive ? 'shadow-md scale-[1.01]' : 'hover:bg-slate-50'
         }`;
 
         btn.innerHTML = `
           <span class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full ${isActive ? 'bg-white' : ''}" style="${!isActive ? `background-color:${dept.color}` : ''}"></span>
+            <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color:${dept.color}"></span>
             <span>${dept.code}</span>
           </span>
           <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded-md ${
-            isActive ? 'bg-black/20 text-white' : 'bg-slate-100 text-slate-600'
+            isActive ? 'bg-black/15' : 'bg-slate-100 text-slate-600'
           }">${totals.totalActual}/${totals.totalTarget}</span>
         `;
         container.appendChild(btn);
@@ -739,6 +897,7 @@
       const dept = DEPARTMENTS[activeDept];
       const headerRow = document.getElementById('tableHeaderRow');
       headerRow.style.backgroundColor = dept.color;
+      headerRow.style.color = dept.textColor;
 
       const tbody = document.getElementById('tableBody');
       const rows = appState.departments[activeDept] || [];
@@ -748,7 +907,7 @@
           <tr>
             <td colspan="16" class="py-10 text-center text-slate-500">
               <p class="font-semibold text-sm mb-2">Bu bölümde henüz kayıtlı personel bulunmuyor.</p>
-              <button onclick="addNewPersonnelRow()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">
+              <button onclick="addNewPersonnelRow()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">
                 <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i> İlk Personeli Ekle
               </button>
             </td>
@@ -762,18 +921,21 @@
             ? 'bg-red-100 text-red-800 border-red-200'
             : 'bg-emerald-100 text-emerald-800 border-emerald-200';
 
-          const slotInputsHtml = row.slots.map((val, slotIdx) => `
-            <td class="p-0 border-r border-slate-200">
-              <input type="number" inputmode="numeric" min="0"
-                id="input-slot-${rowIndex}-${slotIdx}"
-                data-row="${rowIndex}" data-col="${slotIdx + 3}"
-                value="${val === 0 ? '' : val}" placeholder="0"
-                onchange="updateSlotValue(${rowIndex}, ${slotIdx}, this.value)"
-                oninput="updateSlotValue(${rowIndex}, ${slotIdx}, this.value)"
-                onkeydown="handleGridKeydown(event, ${rowIndex}, ${slotIdx + 3})"
-                class="cell-input w-full h-11 text-center font-mono-num font-semibold text-slate-900 bg-transparent placeholder:text-slate-300" />
-            </td>
-          `).join('');
+          const slotInputsHtml = row.slots.map((val, slotIdx) => {
+            const colorCls = getSlotStyleClasses(val, row.hourlyTarget);
+            const displayVal = (val === null || val === undefined) ? '' : val;
+            return `
+              <td id="td-slot-${rowIndex}-${slotIdx}" class="p-0.5 border-r border-slate-200 bg-white">
+                <input type="number" inputmode="numeric" min="0"
+                  id="input-slot-${rowIndex}-${slotIdx}"
+                  data-row="${rowIndex}" data-col="${slotIdx + 3}"
+                  value="${displayVal}" placeholder="-"
+                  oninput="updateSlotValue(${rowIndex}, ${slotIdx}, this.value)"
+                  onkeydown="handleGridKeydown(event, ${rowIndex}, ${slotIdx + 3})"
+                  class="cell-input w-full h-10 rounded-md border text-center font-mono-num text-xs sm:text-sm transition-colors placeholder:text-slate-300 ${colorCls}" />
+              </td>
+            `;
+          }).join('');
 
           return `
             <tr id="row-${rowIndex}" class="hover:bg-slate-50/90 transition-colors group">
@@ -791,35 +953,33 @@
               <td class="sticky-col-2 bg-white group-hover:bg-slate-50 p-0 border-r border-slate-200">
                 <input type="text"
                   data-row="${rowIndex}" data-col="1"
-                  value="${escapeHtml(row.operation)}" placeholder="Operasyon / İş..."
+                  value="${escapeHtml(row.operation)}" placeholder="Bölüm / Operasyon..."
                   onchange="updateRowField(${rowIndex}, 'operation', this.value)"
                   onkeydown="handleGridKeydown(event, ${rowIndex}, 1)"
                   class="cell-input w-full h-11 px-3 text-slate-700 bg-transparent uppercase placeholder:normal-case placeholder:text-slate-400" />
               </td>
 
-              <!-- 3. SAATLİK ADET -->
-              <td class="p-0 border-r border-slate-300 bg-amber-50/50">
+              <!-- 3. SAATLİK HEDEF (Varsayılan 0, düzenlenebilir) -->
+              <td class="p-0 border-r border-slate-300 bg-amber-50/60">
                 <input type="number" inputmode="numeric" min="0"
                   id="input-hourly-${rowIndex}"
                   data-row="${rowIndex}" data-col="2"
                   value="${row.hourlyTarget === 0 ? '' : row.hourlyTarget}" placeholder="0"
-                  onchange="updateRowField(${rowIndex}, 'hourlyTarget', this.value)"
                   oninput="updateRowField(${rowIndex}, 'hourlyTarget', this.value)"
                   onkeydown="handleGridKeydown(event, ${rowIndex}, 2)"
-                  class="cell-input w-full h-11 text-center font-mono-num font-bold text-amber-950 bg-transparent placeholder:text-amber-300" />
+                  class="cell-input w-full h-11 text-center font-mono-num font-extrabold text-amber-950 bg-transparent placeholder:text-amber-400" />
               </td>
 
               <!-- 4..12. SAAT DİLİMLERİ -->
               ${slotInputsHtml}
 
-              <!-- 13. TOPLAM HEDEF (VERİ GİRİLEBİLİR) -->
+              <!-- 13. TOPLAM HEDEF (Otomatik SAATLİK HEDEF * 9 veya manuel düzenlenebilir) -->
               <td class="p-0 border-r border-slate-200 bg-slate-100/80">
                 <input type="number" inputmode="numeric" min="0"
                   id="input-target-${rowIndex}"
                   data-row="${rowIndex}" data-col="12"
                   value="${m.totalTarget === 0 ? '' : m.totalTarget}" placeholder="0"
-                  onchange="updateTotalTargetValue(${rowIndex}, this.value)"
-                  oninput="livePreviewRow(${rowIndex})"
+                  oninput="updateTotalTargetValue(${rowIndex}, this.value)"
                   onkeydown="handleGridKeydown(event, ${rowIndex}, 12)"
                   class="cell-input w-full h-11 text-center font-mono-num font-bold text-slate-900 bg-transparent placeholder:text-slate-400" />
               </td>
@@ -829,7 +989,7 @@
                 ${m.totalActual}
               </td>
 
-              <!-- 15. FARK / DURUM -->
+              <!-- 15. FARK / KALAN -->
               <td id="cell-diff-${rowIndex}" class="px-2 py-2 border-r border-slate-200 text-center font-mono-num font-extrabold text-xs sm:text-sm ${diffCellClass}">
                 ${formatDiffDisplay(m.diff, m.pct)}
               </td>
@@ -837,7 +997,7 @@
               <!-- SİL -->
               <td class="px-1 py-1 text-center bg-white">
                 <button type="button" onclick="askDeleteRow('${row.id}', '${escapeHtml(row.name || 'İsimsiz Personel')}')"
-                  class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Satırı Sil">
+                  class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer" title="Satırı Sil">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </td>
@@ -874,70 +1034,51 @@
       }
     }
 
-    // --- 6. VERİ GÜNCELLEME VE KLAVYE NAVİGASYONU ---
-    window.switchDept = (deptId) => {
-      activeDept = deptId;
-      renderAll();
-    };
-
-    window.livePreviewRow = (rowIndex) => {
-      const tr = document.getElementById(`row-${rowIndex}`);
+    function refreshRowSlotColorsAndMetrics(rowIndex) {
       const rows = appState.departments[activeDept];
-      if (!tr || !rows || !rows[rowIndex]) return;
+      if (!rows || !rows[rowIndex]) return;
+      const row = rows[rowIndex];
 
-      const hourlyInput = tr.querySelector('input[data-col="2"]');
-      const targetInput = tr.querySelector('input[data-col="12"]');
-      const hourly = Number(hourlyInput?.value) || 0;
-
-      // Eğer kullanıcı toplam hedef alanına doğrudan değer yazıyorsa onu kullan, yoksa saatlik hedef * 9 uygula
-      const isManualTargetFocused = document.activeElement === targetInput;
-      const totalTarget = isManualTargetFocused
-        ? Math.max(0, parseInt(targetInput?.value, 10) || 0)
-        : (rows[rowIndex].manualTotalTarget !== null ? rows[rowIndex].manualTotalTarget : hourly * 9);
-
-      if (!isManualTargetFocused && targetInput) {
-        targetInput.value = totalTarget === 0 ? '' : totalTarget;
+      // Saat hücrelerinin kırmızı/yeşil durumunu güncelle
+      for (let s = 0; s < 9; s++) {
+        const inp = document.getElementById(`input-slot-${rowIndex}-${s}`);
+        if (inp) {
+          const colorCls = getSlotStyleClasses(row.slots[s], row.hourlyTarget);
+          inp.className = `cell-input w-full h-10 rounded-md border text-center font-mono-num text-xs sm:text-sm transition-colors placeholder:text-slate-300 ${colorCls}`;
+        }
       }
 
-      let totalActual = 0;
-      for (let c = 3; c <= 11; c++) {
-        const inp = tr.querySelector(`input[data-col="${c}"]`);
-        totalActual += Number(inp?.value) || 0;
+      const m = calculateRowMetrics(row);
+      const targetInp = document.getElementById(`input-target-${rowIndex}`);
+      if (targetInp && document.activeElement !== targetInp) {
+        targetInp.value = m.totalTarget === 0 ? '' : m.totalTarget;
       }
-
-      const diff = totalActual - totalTarget;
-      const pct = totalTarget > 0 ? Math.round((diff / totalTarget) * 100) : (totalActual > 0 ? 100 : 0);
 
       const actualCell = document.getElementById(`cell-actual-${rowIndex}`);
       const diffCell = document.getElementById(`cell-diff-${rowIndex}`);
 
-      if (actualCell) actualCell.textContent = totalActual;
+      if (actualCell) actualCell.textContent = m.totalActual;
       if (diffCell) {
-        diffCell.textContent = formatDiffDisplay(diff, pct);
+        diffCell.textContent = formatDiffDisplay(m.diff, m.pct);
         diffCell.className = `px-2 py-2 border-r border-slate-200 text-center font-mono-num font-extrabold text-xs sm:text-sm ${
-          diff < 0 ? 'bg-red-100 text-red-800 border-red-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          m.diff < 0 ? 'bg-red-100 text-red-800 border-red-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'
         }`;
       }
-    };
+    }
 
+    // --- 6. VERİ GÜNCELLEME VE KLAVYE NAVİGASYONU ---
     window.updateRowField = (rowIndex, field, value) => {
       const rows = appState.departments[activeDept];
       if (!rows || !rows[rowIndex]) return;
 
       if (field === 'hourlyTarget') {
         rows[rowIndex].hourlyTarget = Math.max(0, parseInt(value, 10) || 0);
-        // Saatlik hedef değiştiğinde otomatik (saatlik * 9) hesaplamaya dön
         rows[rowIndex].manualTotalTarget = null;
-        const targetInp = document.getElementById(`input-target-${rowIndex}`);
-        if (targetInp && document.activeElement !== targetInp) {
-          const calcVal = rows[rowIndex].hourlyTarget * 9;
-          targetInp.value = calcVal === 0 ? '' : calcVal;
-        }
       } else {
         rows[rowIndex][field] = value.trim().toUpperCase();
       }
 
-      livePreviewRow(rowIndex);
+      refreshRowSlotColorsAndMetrics(rowIndex);
       renderActiveBanner();
       updateFooterTotals();
       renderDepartmentTabs();
@@ -955,7 +1096,7 @@
         rows[rowIndex].manualTotalTarget = Math.max(0, parseInt(trimmed, 10) || 0);
       }
 
-      livePreviewRow(rowIndex);
+      refreshRowSlotColorsAndMetrics(rowIndex);
       renderActiveBanner();
       updateFooterTotals();
       renderDepartmentTabs();
@@ -966,20 +1107,20 @@
       const rows = appState.departments[activeDept];
       if (!rows || !rows[rowIndex]) return;
 
-      rows[rowIndex].slots[slotIdx] = Math.max(0, parseInt(value, 10) || 0);
-      livePreviewRow(rowIndex);
+      const trimmed = String(value ?? '').trim();
+      rows[rowIndex].slots[slotIdx] = trimmed === '' ? null : Math.max(0, parseInt(trimmed, 10) || 0);
+
+      refreshRowSlotColorsAndMetrics(rowIndex);
       renderActiveBanner();
       updateFooterTotals();
       renderDepartmentTabs();
       scheduleCloudSave();
     };
 
-    // Excel Tarzı Enter ve Yön Tuşları ile Hızlı Geçiş
     window.handleGridKeydown = (e, rowIndex, colIndex) => {
       const totalRows = appState.departments[activeDept].length;
       if (e.key === 'Enter') {
         e.preventDefault();
-        // Enter basılınca bir alt satırın aynı sütununa geç (yoksa sağa geç)
         if (rowIndex + 1 < totalRows) {
           focusCell(rowIndex + 1, colIndex);
         } else if (colIndex + 1 <= 11) {
@@ -1014,7 +1155,7 @@
         operation: '',
         hourlyTarget: 0,
         manualTotalTarget: null,
-        slots: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+        slots: [null, null, null, null, null, null, null, null, null]
       };
       appState.departments[activeDept].push(newRow);
       renderAll();
@@ -1051,23 +1192,36 @@
         appState.departments[key].forEach(row => {
           row.hourlyTarget = 0;
           row.manualTotalTarget = null;
-          row.slots = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+          row.slots = [null, null, null, null, null, null, null, null, null];
         });
       }
       closeModal('resetModal');
       renderAll();
       scheduleCloudSave();
-      showToast(downloadFirst ? 'Arşiv indirildi ve yeni gün için hedefler/saatler sıfırlandı.' : 'Tüm bölümlerin hedefleri ve saatlik adetleri sıfırlandı.');
+      showToast(downloadFirst ? 'Arşiv indirildi ve yeni gün için saatler sıfırlandı.' : 'Tüm bölümlerin saatlik verileri sıfırlandı.');
     };
 
     // --- 8. ODA KODU & YEDEKLEME / AKTARIM ---
-    window.applyRoomCode = () => {
+    window.applyRoomCode = async () => {
       const input = document.getElementById('roomCodeInput');
-      const val = (input.value || 'POSKIRAN-ANA').trim().toUpperCase();
+      const val = (input.value || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
       input.value = val;
-      appState.roomCode = val;
-      subscribeToRoom(val);
-      showToast(`Senkronizasyon kodu "${val}" olarak ayarlandı.`);
+      try { localStorage.setItem(ROOM_PREF_KEY, val); } catch (e) {}
+
+      const localCached = loadLocalState(val);
+      if (localCached) {
+        appState = localCached;
+      } else {
+        appState = createDefaultState(val);
+      }
+
+      renderAll();
+      if (db && currentUser) {
+        subscribeToFirestoreRoom(val);
+      }
+      startRestCloudPolling(val);
+      await pullFromRestCloud(val, false);
+      showToast(`Senkronizasyon kodu "${val}" olarak bağlandı.`);
     };
 
     window.openBackupModal = () => {
@@ -1171,70 +1325,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    // --- 10. PWA MANIFEST & SERVICE WORKER KURULUMU ---
-    function setupPWA() {
-      // Dinamik SVG İkonlu Web App Manifest Oluşturma
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0f172a"/><path d="M120 350V220l95 55v-55l95 55V150h82v200H120z" fill="#10b981"/></svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-      const manifest = {
-        name: 'POSKIRAN KONFEKSİYON — Üretim Takip Sistemi',
-        short_name: 'POSKIRAN Üretim',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0f172a',
-        theme_color: '#0f172a',
-        orientation: 'any',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
-      // Çevrimdışı Önbellekleme İçin Service Worker Kaydı
-      if ('serviceWorker' in navigator) {
-        const swCode = `
-          const CACHE_NAME = 'poskiran-uretim-v1';
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
-          self.addEventListener('fetch', (e) => {
-            e.respondWith(
-              fetch(e.request).catch(() => caches.match(e.request))
-            );
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        } catch (e) {}
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
-    }
-
-    window.triggerPWAInstall = async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-          showToast('Uygulama cihazınıza kuruluyor...');
-        }
-        deferredPrompt = null;
-      } else {
-        openModal('pwaHelpModal');
-      }
-    };
-
-    // --- 11. BAŞLANGIÇ ---
+    // --- 10. BAŞLANGIÇ ---
     function initDate() {
       const now = new Date();
       const formatted = now.toLocaleDateString('tr-TR', {
@@ -1248,7 +1339,6 @@
 
     window.onload = () => {
       initDate();
-      setupPWA();
       renderAll();
       initCloudSync();
     };
