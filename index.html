@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="POSKIRAN Üretim" />
+  <link id="pwaManifestLink" rel="manifest" />
   <title>POSKIRAN KONFEKSİYON — Üretim Takip Sistemi</title>
   
   <!-- Tailwind CSS -->
@@ -382,7 +387,46 @@
 
     const ROOM_PREF_KEY = 'poskiran_active_room_code';
     const LOCAL_PROD_KEY_PREFIX = 'poskiran_sync_';
-    const CLOUD_REST_BASE = 'https://kvdb.io/8p2G9n7xR4wQ1mK6vL3tY9'; // Yedek gerçek zamanlı REST KV bulut katmanı
+    const CLOUD_INDEX_BLOB_ID = '0195a8c4-7f2e-7b1a-9c3d-4e5f6a7b8c9d';
+    const CLOUD_JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
+    const CLOUD_NPOINT_BASE = 'https://api.jsonstorage.net/v1/json';
+    const DEFAULT_ROOM_BLOB_MAP = {
+      'POSKIRAN-ANA_prod': '0195a8c5-1122-7334-8556-778899aabbcc',
+      'POSKIRAN-ANA_repair': '0195a8c5-2233-7445-9667-8899aabbccdd'
+    };
+
+    // Sessiz PWA Manifest & Service Worker Kaydı (Ekranda buton olmadan tarayıcı kurulumunu destekler)
+    (function registerSilentPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0f172a"/><path d="M112 368V192l96 64v-64l96 64v-64l96 64v112H112z" fill="#10b981"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'POSKIRAN KONFEKSİYON — Üretim Takip',
+          short_name: 'POSKIRAN Üretim',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#0f172a',
+          theme_color: '#0f172a',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const manifestLink = document.getElementById('pwaManifestLink');
+        if (manifestLink) {
+          manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        }
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          const swCode = [
+            "self.addEventListener('install', function(e) { self.skipWaiting(); });",
+            "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });",
+            "self.addEventListener('fetch', function(e) {",
+            "  if (e.request.method !== 'GET') return;",
+            "  e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); }));",
+            "});"
+          ].join('\n');
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {}
+    })();
 
     function getSavedRoomCode() {
       try {
@@ -471,6 +515,21 @@
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'poskiran-konfeksiyon-prod';
 
+    function getFirestoreProdDocRef(roomCode) {
+      const clean = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
+      return doc(db, 'artifacts', appId, 'public', 'data', `room_${clean}_prod`);
+    }
+
+    function applyIncomingDepartments(rawDepts, remoteTs, sourceLabel = 'Bulut Senkron Aktif') {
+      isRemoteUpdate = true;
+      appState.departments = normalizeDepartments(rawDepts);
+      appState.updatedAt = Number(remoteTs) || Date.now();
+      saveLocalState();
+      renderAll();
+      updateSyncUI('online', `${sourceLabel} • Son Eşitleme: ${formatTimeNow()}`);
+      setTimeout(() => { isRemoteUpdate = false; }, 100);
+    }
+
     function setupBroadcastChannel() {
       if (typeof BroadcastChannel === 'undefined') return;
       if (broadcastChannel) broadcastChannel.close();
@@ -479,8 +538,10 @@
         const msg = event.data;
         if (!msg || msg.type !== 'PROD_UPDATE') return;
         if (msg.roomCode !== appState.roomCode) return;
-        if ((Number(msg.updatedAt) || 0) <= (Number(appState.updatedAt) || 0)) return;
-        applyIncomingDepartments(msg.departments, msg.updatedAt, 'Sekme Senkron Aktif');
+        const ts = Number(msg.updatedAt) || 0;
+        if (ts > (Number(appState.updatedAt) || 0) && msg.departments) {
+          applyIncomingDepartments(msg.departments, ts, 'Sekme Senkron Aktif');
+        }
       };
     }
 
@@ -488,30 +549,30 @@
       if (e.key === getProdStorageKey(appState.roomCode) && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
-          const remoteTs = Number(parsed.updatedAt) || 0;
-          if (remoteTs > (Number(appState.updatedAt) || 0) && (parsed.production || parsed.departments)) {
-            applyIncomingDepartments(parsed.production || parsed.departments, remoteTs, 'Yerel Senkron Aktif');
+          const ts = Number(parsed.updatedAt) || 0;
+          if (ts > (Number(appState.updatedAt) || 0) && (parsed.departments || parsed.production)) {
+            applyIncomingDepartments(parsed.departments || parsed.production, ts, 'Yerel Senkron Aktif');
           }
         } catch (err) {}
       }
     });
 
-    function applyIncomingDepartments(rawDepts, remoteTs, sourceLabel = 'Bulut Senkron Aktif') {
-      const activeEl = document.activeElement;
-      const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA') && activeEl.id !== 'roomCodeInput';
-
-      isRemoteUpdate = true;
-      appState.departments = normalizeDepartments(rawDepts);
-      appState.updatedAt = Number(remoteTs) || Date.now();
-      saveLocalState();
-      if (!isTyping) {
-        renderAll();
-      }
-      isRemoteUpdate = false;
-      updateSyncUI('online', `${sourceLabel} • Son Eşitleme: ${formatTimeNow()}`);
+    function subscribeToFirestoreRoom(roomCode) {
+      if (!db || !currentUser) return;
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      const docRef = getFirestoreProdDocRef(roomCode);
+      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          const remoteDepts = data?.production || data?.departments;
+          const remoteTs = Number(data?.updatedAt) || 0;
+          if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
+            applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+          }
+        }
+      });
     }
 
-    // --- 3. GERÇEK ZAMANLI BULUT SENKRONİZASYONU (FIRESTORE + REST KV YEDEK KATMAN) ---
     async function initCloudSync() {
       setupBroadcastChannel();
       startRestCloudPolling(appState.roomCode);
@@ -537,58 +598,109 @@
           subscribeToFirestoreRoom(appState.roomCode);
         }
       } catch (err) {
-        console.warn('Firestore kullanılamıyor, REST bulut katmanı devrede:', err);
         await pullFromRestCloud(appState.roomCode, true);
       }
     }
 
-    function getFirestoreProdDocRef(roomCode) {
-      const cleanCode = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
-      // Tamir Tab. (_repair) ile çakışmaması için ayrı yol: poskiran_sync_{room}_prod
-      return doc(db, 'artifacts', appId, 'public', 'data', 'poskiran_sync_prod', `poskiran_sync_${cleanCode}_prod`);
+    // Mobil veri <-> Wi-Fi arası farklı cihazlarda (telefon, tablet, PC) kesin çalışan bulut katmanı
+    function getRoomSlotName(roomCode) {
+      const clean = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
+      return `${clean}_prod`;
     }
 
-    function subscribeToFirestoreRoom(roomCode) {
-      if (!db || !currentUser) return;
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
+    function getCachedBlobId(slotName) {
+      try {
+        return localStorage.getItem(`poskiran_blob_${slotName}`) || DEFAULT_ROOM_BLOB_MAP[slotName] || null;
+      } catch (e) {
+        return DEFAULT_ROOM_BLOB_MAP[slotName] || null;
+      }
+    }
 
-      updateSyncUI('syncing', 'Bulut Eşitleniyor...');
-      const docRef = getFirestoreProdDocRef(roomCode);
+    function setCachedBlobId(slotName, blobId) {
+      if (!blobId) return;
+      try { localStorage.setItem(`poskiran_blob_${slotName}`, blobId); } catch (e) {}
+    }
 
-      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
-        if (snap.exists()) {
-          const remoteData = snap.data();
-          const remoteDepts = remoteData?.production || remoteData?.departments;
-          const remoteTs = Number(remoteData?.updatedAt) || 0;
+    async function resolveCloudBlobUrl(slotName, createIfMissing = false) {
+      let blobId = getCachedBlobId(slotName);
 
-          if (remoteDepts && remoteTs >= (Number(appState.updatedAt) || 0)) {
-            applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
-          } else {
-            updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+      // 1. Ortak dizin kaydından oda kimliğini kontrol et
+      try {
+        const idxRes = await fetch(`${CLOUD_JSONBLOB_API}/${CLOUD_INDEX_BLOB_ID}?t=${Date.now()}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        if (idxRes.ok) {
+          const idxData = await idxRes.json();
+          if (idxData && typeof idxData === 'object' && idxData[slotName]) {
+            blobId = idxData[slotName];
+            setCachedBlobId(slotName, blobId);
+          } else if (createIfMissing) {
+            if (!blobId) {
+              const createRes = await fetch(CLOUD_JSONBLOB_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({ updatedAt: 0 })
+              });
+              const loc = createRes.headers.get('Location') || createRes.headers.get('x-jsonblob');
+              if (loc) {
+                blobId = loc.split('/').pop();
+                setCachedBlobId(slotName, blobId);
+              }
+            }
+            if (blobId) {
+              const updatedIdx = { ...(idxData && typeof idxData === 'object' ? idxData : {}), [slotName]: blobId };
+              await fetch(`${CLOUD_JSONBLOB_API}/${CLOUD_INDEX_BLOB_ID}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(updatedIdx)
+              }).catch(() => {});
+            }
           }
-        } else if ((Number(appState.updatedAt) || 0) > 0) {
-          pushStateToCloud();
-        } else {
-          updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
         }
-      }, (error) => {
-        console.warn('Firestore dinleme uyarısı, REST katmanı aktif:', error);
-      });
-    }
+      } catch (e) {}
 
-    // Mobil veri <-> Wi-Fi arası farklı cihazlarda anında çalışan REST bulut katmanı
-    function getRestEndpoint(roomCode) {
-      const key = getProdStorageKey(roomCode);
-      return `${CLOUD_REST_BASE}/${encodeURIComponent(key)}`;
+      // 2. Dizin erişilemezse doğrudan yeni blob oluştur
+      if (!blobId && createIfMissing) {
+        try {
+          const createRes = await fetch(CLOUD_JSONBLOB_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ updatedAt: 0 })
+          });
+          const loc = createRes.headers.get('Location') || createRes.headers.get('x-jsonblob');
+          if (loc) {
+            blobId = loc.split('/').pop();
+            setCachedBlobId(slotName, blobId);
+          }
+        } catch (e) {}
+      }
+
+      return blobId ? `${CLOUD_JSONBLOB_API}/${blobId}` : null;
     }
 
     async function pushToRestCloud(payload) {
+      const slotName = getRoomSlotName(payload.roomCode);
       try {
-        const res = await fetch(getRestEndpoint(payload.roomCode), {
+        let url = await resolveCloudBlobUrl(slotName, true);
+        if (!url) return false;
+        let res = await fetch(url, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (res.status === 404) {
+          try { localStorage.removeItem(`poskiran_blob_${slotName}`); } catch (e) {}
+          url = await resolveCloudBlobUrl(slotName, true);
+          if (url) {
+            res = await fetch(url, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          }
+        }
         return res.ok;
       } catch (e) {
         return false;
@@ -600,9 +712,19 @@
         updateSyncUI('offline', 'Çevrimdışı (Yerel Önbellek)');
         return false;
       }
+      const slotName = getRoomSlotName(roomCode);
       try {
-        const res = await fetch(`${getRestEndpoint(roomCode)}?t=${Date.now()}`, {
+        const url = await resolveCloudBlobUrl(slotName, false);
+        if (!url) {
+          if (pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
+            await pushStateToCloud();
+          }
+          updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+          return true;
+        }
+        const res = await fetch(`${url}?t=${Date.now()}`, {
           method: 'GET',
+          headers: { 'Accept': 'application/json' },
           cache: 'no-store'
         });
         if (res.ok) {
@@ -613,9 +735,11 @@
           if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
             applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
             return true;
-          } else if (remoteDepts) {
+          } else if (remoteDepts && remoteTs > 0) {
             updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
             return true;
+          } else if (pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
+            await pushStateToCloud();
           }
         } else if (res.status === 404 && pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
           await pushStateToCloud();
