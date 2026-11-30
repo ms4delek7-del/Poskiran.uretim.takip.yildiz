@@ -124,12 +124,6 @@
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="syncSpinIcon"></i>
             <span>Şimdi Eşitle</span>
           </button>
-
-          <!-- JSON / Kod Yedekleme & Paylaşım -->
-          <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer" title="Veri Yedekle veya Başka Cihaza Aktar">
-            <i data-lucide="share-2" class="w-4 h-4 text-sky-400"></i>
-            <span>Yedek / Aktar</span>
-          </button>
         </div>
       </div>
     </div>
@@ -298,51 +292,6 @@
     </div>
   </div>
 
-  <!-- MODAL 3: YEDEKLEME & CİHAZLAR ARASI VERİ AKTARIMI -->
-  <div id="backupModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-extrabold text-slate-900">Veri Yedekleme & Cihaz Aktarımı</h3>
-        <button onclick="closeModal('backupModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-xs text-slate-600 mb-4">
-        Verileriniz bulut üzerinden otomatik senkronize edilir. Ek olarak aşağıdaki transfer kodunu kopyalayabilir veya JSON dosyası olarak dışa/içe aktarabilirsiniz.
-      </p>
-      
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Anlık Veri Paketi (Kopyala veya Yapıştır)</label>
-          <textarea id="backupJsonArea" rows="4" class="w-full p-2.5 text-xs font-mono-num bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-blue-500"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyBackupText()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-            <span>Kodu Kopyala</span>
-          </button>
-          <button onclick="importFromTextarea()" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            <span>Yapıştırılanı Yükle</span>
-          </button>
-        </div>
-
-        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-          <button onclick="downloadJsonBackup()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
-            <i data-lucide="file-down" class="w-4 h-4"></i>
-            <span>Dosya İndir (.json)</span>
-          </button>
-          <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
-            <i data-lucide="file-up" class="w-4 h-4"></i>
-            <span>Dosyadan Yükle</span>
-            <input type="file" accept=".json" onchange="handleFileUpload(event)" class="hidden" />
-          </label>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- FIREBASE & ÇOK KATMANLI GERÇEK ZAMANLI BULUT SENKRONİZASYON MANTIĞI -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -387,21 +336,17 @@
 
     const ROOM_PREF_KEY = 'poskiran_active_room_code';
     const LOCAL_PROD_KEY_PREFIX = 'poskiran_sync_';
-    const CLOUD_INDEX_BLOB_ID = '0195a8c4-7f2e-7b1a-9c3d-4e5f6a7b8c9d';
-    const CLOUD_JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
-    const CLOUD_NPOINT_BASE = 'https://api.jsonstorage.net/v1/json';
-    const DEFAULT_ROOM_BLOB_MAP = {
-      'POSKIRAN-ANA_prod': '0195a8c5-1122-7334-8556-778899aabbcc',
-      'POSKIRAN-ANA_repair': '0195a8c5-2233-7445-9667-8899aabbccdd'
-    };
+    const CLOUD_KV_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
+    const CLOUD_KV_APP_KEY = 'poskiran2026konfeksiyon';
+    const CLOUD_NTFY_BASE = 'https://ntfy.sh';
 
     // Sessiz PWA Manifest & Service Worker Kaydı (Ekranda buton olmadan tarayıcı kurulumunu destekler)
     (function registerSilentPWA() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0f172a"/><path d="M112 368V192l96 64v-64l96 64v-64l96 64v112H112z" fill="#10b981"/></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0f172a"/><path d="M96 368V208l104 64v-64l104 64v-64l112 68v92H96z" fill="#10b981"/></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
         const manifest = {
-          name: 'POSKIRAN KONFEKSİYON — Üretim Takip',
+          name: 'POSKIRAN KONFEKSİYON — Üretim Takip Sistemi',
           short_name: 'POSKIRAN Üretim',
           start_url: window.location.href,
           display: 'standalone',
@@ -427,6 +372,146 @@
         }
       } catch (e) {}
     })();
+
+    // Mobil veri <-> Wi-Fi arası farklı cihazlarda (telefon, tablet, PC) kesin çalışan deterministik bulut katmanı
+    function getRoomSlotName(roomCode) {
+      const clean = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
+      return `${clean}_prod`;
+    }
+
+    function getNtfyTopic(slotName) {
+      return `poskiran_konf_${slotName.toLowerCase().replace(/[^a-z0-9_]/g, '_')}`;
+    }
+
+    let ntfyEventSource = null;
+
+    function startRealtimePubSubStream(roomCode) {
+      if (ntfyEventSource) {
+        try { ntfyEventSource.close(); } catch (e) {}
+        ntfyEventSource = null;
+      }
+      if (typeof EventSource === 'undefined') return;
+      const slotName = getRoomSlotName(roomCode);
+      const topic = getNtfyTopic(slotName);
+      try {
+        ntfyEventSource = new EventSource(`${CLOUD_NTFY_BASE}/${topic}/sse?since=all`);
+        ntfyEventSource.onmessage = (ev) => {
+          try {
+            const wrapper = JSON.parse(ev.data);
+            if (!wrapper || wrapper.event !== 'message' || !wrapper.message) return;
+            const data = JSON.parse(wrapper.message);
+            const remoteDepts = data?.production || data?.departments;
+            const remoteTs = Number(data?.updatedAt) || 0;
+            if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
+              applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+            }
+          } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
+    async function pushToRestCloud(payload) {
+      const slotName = getRoomSlotName(payload.roomCode);
+      const serialized = JSON.stringify(payload);
+      let okAny = false;
+
+      try {
+        const kvUrl = `${CLOUD_KV_BASE}/UpdateValue/${CLOUD_KV_APP_KEY}/${encodeURIComponent(slotName)}/${encodeURIComponent(serialized)}`;
+        const res = await fetch(kvUrl, { method: 'POST', cache: 'no-store' });
+        if (res.ok) okAny = true;
+      } catch (e) {}
+
+      try {
+        const topic = getNtfyTopic(slotName);
+        const pubRes = await fetch(`${CLOUD_NTFY_BASE}/${topic}`, {
+          method: 'POST',
+          headers: { 'Title': slotName },
+          body: serialized
+        });
+        if (pubRes.ok) okAny = true;
+      } catch (e) {}
+
+      return okAny;
+    }
+
+    async function pullFromRestCloud(roomCode, pushIfEmpty = false) {
+      if (!navigator.onLine) {
+        updateSyncUI('offline', 'Çevrimdışı (Yerel Önbellek)');
+        return false;
+      }
+      const slotName = getRoomSlotName(roomCode);
+      let latestRemote = null;
+
+      try {
+        const kvRes = await fetch(`${CLOUD_KV_BASE}/GetValue/${CLOUD_KV_APP_KEY}/${encodeURIComponent(slotName)}?t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (kvRes.ok) {
+          let rawText = await kvRes.text();
+          if (rawText) {
+            let parsed = JSON.parse(rawText);
+            if (typeof parsed === 'string') parsed = JSON.parse(parsed);
+            if (parsed && (parsed.production || parsed.departments)) {
+              latestRemote = parsed;
+            }
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const topic = getNtfyTopic(slotName);
+        const ntfyRes = await fetch(`${CLOUD_NTFY_BASE}/${topic}/json?poll=1&since=all`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (ntfyRes.ok) {
+          const lines = (await ntfyRes.text()).trim().split('\n');
+          for (let i = lines.length - 1; i >= 0; i--) {
+            if (!lines[i]) continue;
+            try {
+              const ev = JSON.parse(lines[i]);
+              if (ev.event === 'message' && ev.message) {
+                const msgData = JSON.parse(ev.message);
+                if (msgData && (msgData.production || msgData.departments)) {
+                  if (!latestRemote || (Number(msgData.updatedAt) || 0) > (Number(latestRemote.updatedAt) || 0)) {
+                    latestRemote = msgData;
+                  }
+                  break;
+                }
+              }
+            } catch (err) {}
+          }
+        }
+      } catch (e) {}
+
+      if (latestRemote) {
+        const remoteDepts = latestRemote.production || latestRemote.departments;
+        const remoteTs = Number(latestRemote.updatedAt) || 0;
+        if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
+          applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+          return true;
+        }
+        updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+        return true;
+      } else if (pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
+        await pushStateToCloud();
+      }
+
+      updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
+      return true;
+    }
+
+    function startRestCloudPolling(roomCode) {
+      if (cloudPollInterval) clearInterval(cloudPollInterval);
+      startRealtimePubSubStream(roomCode);
+      pullFromRestCloud(roomCode, false);
+      cloudPollInterval = setInterval(() => {
+        if (!document.hidden) {
+          pullFromRestCloud(appState.roomCode, false);
+        }
+      }, 2500);
+    }
 
     function getSavedRoomCode() {
       try {
@@ -517,7 +602,7 @@
 
     function getFirestoreProdDocRef(roomCode) {
       const clean = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
-      return doc(db, 'artifacts', appId, 'public', 'data', `room_${clean}_prod`);
+      return doc(db, 'artifacts', appId, 'public', 'data', `room_${clean}_prod`, 'state');
     }
 
     function applyIncomingDepartments(rawDepts, remoteTs, sourceLabel = 'Bulut Senkron Aktif') {
@@ -559,18 +644,22 @@
 
     function subscribeToFirestoreRoom(roomCode) {
       if (!db || !currentUser) return;
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-      const docRef = getFirestoreProdDocRef(roomCode);
-      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          const remoteDepts = data?.production || data?.departments;
-          const remoteTs = Number(data?.updatedAt) || 0;
-          if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
-            applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+      if (unsubscribeSnapshot) {
+        try { unsubscribeSnapshot(); } catch (e) {}
+      }
+      try {
+        const docRef = getFirestoreProdDocRef(roomCode);
+        unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            const remoteDepts = data?.production || data?.departments;
+            const remoteTs = Number(data?.updatedAt) || 0;
+            if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
+              applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
+            }
           }
-        }
-      });
+        }, () => {});
+      } catch (e) {}
     }
 
     async function initCloudSync() {
@@ -602,165 +691,6 @@
       }
     }
 
-    // Mobil veri <-> Wi-Fi arası farklı cihazlarda (telefon, tablet, PC) kesin çalışan bulut katmanı
-    function getRoomSlotName(roomCode) {
-      const clean = (roomCode || 'POSKIRAN-ANA').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'POSKIRAN-ANA';
-      return `${clean}_prod`;
-    }
-
-    function getCachedBlobId(slotName) {
-      try {
-        return localStorage.getItem(`poskiran_blob_${slotName}`) || DEFAULT_ROOM_BLOB_MAP[slotName] || null;
-      } catch (e) {
-        return DEFAULT_ROOM_BLOB_MAP[slotName] || null;
-      }
-    }
-
-    function setCachedBlobId(slotName, blobId) {
-      if (!blobId) return;
-      try { localStorage.setItem(`poskiran_blob_${slotName}`, blobId); } catch (e) {}
-    }
-
-    async function resolveCloudBlobUrl(slotName, createIfMissing = false) {
-      let blobId = getCachedBlobId(slotName);
-
-      // 1. Ortak dizin kaydından oda kimliğini kontrol et
-      try {
-        const idxRes = await fetch(`${CLOUD_JSONBLOB_API}/${CLOUD_INDEX_BLOB_ID}?t=${Date.now()}`, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
-          cache: 'no-store'
-        });
-        if (idxRes.ok) {
-          const idxData = await idxRes.json();
-          if (idxData && typeof idxData === 'object' && idxData[slotName]) {
-            blobId = idxData[slotName];
-            setCachedBlobId(slotName, blobId);
-          } else if (createIfMissing) {
-            if (!blobId) {
-              const createRes = await fetch(CLOUD_JSONBLOB_API, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ updatedAt: 0 })
-              });
-              const loc = createRes.headers.get('Location') || createRes.headers.get('x-jsonblob');
-              if (loc) {
-                blobId = loc.split('/').pop();
-                setCachedBlobId(slotName, blobId);
-              }
-            }
-            if (blobId) {
-              const updatedIdx = { ...(idxData && typeof idxData === 'object' ? idxData : {}), [slotName]: blobId };
-              await fetch(`${CLOUD_JSONBLOB_API}/${CLOUD_INDEX_BLOB_ID}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(updatedIdx)
-              }).catch(() => {});
-            }
-          }
-        }
-      } catch (e) {}
-
-      // 2. Dizin erişilemezse doğrudan yeni blob oluştur
-      if (!blobId && createIfMissing) {
-        try {
-          const createRes = await fetch(CLOUD_JSONBLOB_API, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ updatedAt: 0 })
-          });
-          const loc = createRes.headers.get('Location') || createRes.headers.get('x-jsonblob');
-          if (loc) {
-            blobId = loc.split('/').pop();
-            setCachedBlobId(slotName, blobId);
-          }
-        } catch (e) {}
-      }
-
-      return blobId ? `${CLOUD_JSONBLOB_API}/${blobId}` : null;
-    }
-
-    async function pushToRestCloud(payload) {
-      const slotName = getRoomSlotName(payload.roomCode);
-      try {
-        let url = await resolveCloudBlobUrl(slotName, true);
-        if (!url) return false;
-        let res = await fetch(url, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.status === 404) {
-          try { localStorage.removeItem(`poskiran_blob_${slotName}`); } catch (e) {}
-          url = await resolveCloudBlobUrl(slotName, true);
-          if (url) {
-            res = await fetch(url, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-          }
-        }
-        return res.ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function pullFromRestCloud(roomCode, pushIfEmpty = false) {
-      if (!navigator.onLine) {
-        updateSyncUI('offline', 'Çevrimdışı (Yerel Önbellek)');
-        return false;
-      }
-      const slotName = getRoomSlotName(roomCode);
-      try {
-        const url = await resolveCloudBlobUrl(slotName, false);
-        if (!url) {
-          if (pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
-            await pushStateToCloud();
-          }
-          updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
-          return true;
-        }
-        const res = await fetch(`${url}?t=${Date.now()}`, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
-          cache: 'no-store'
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const remoteDepts = data?.production || data?.departments;
-          const remoteTs = Number(data?.updatedAt) || 0;
-
-          if (remoteDepts && remoteTs > (Number(appState.updatedAt) || 0) && Date.now() - lastPushedAt > 1200) {
-            applyIncomingDepartments(remoteDepts, remoteTs, 'Bulut Senkron Aktif');
-            return true;
-          } else if (remoteDepts && remoteTs > 0) {
-            updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
-            return true;
-          } else if (pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
-            await pushStateToCloud();
-          }
-        } else if (res.status === 404 && pushIfEmpty && (Number(appState.updatedAt) || 0) > 0) {
-          await pushStateToCloud();
-        }
-        updateSyncUI('online', `Bulut Senkron Aktif • Son Eşitleme: ${formatTimeNow()}`);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function startRestCloudPolling(roomCode) {
-      if (cloudPollInterval) clearInterval(cloudPollInterval);
-      pullFromRestCloud(roomCode, false);
-      cloudPollInterval = setInterval(() => {
-        if (!document.hidden) {
-          pullFromRestCloud(appState.roomCode, false);
-        }
-      }, 2000);
-    }
-
     async function pushStateToCloud() {
       if (isRemoteUpdate) return;
       const nowTs = Date.now();
@@ -787,10 +717,12 @@
 
       const tasks = [pushToRestCloud(payload)];
       if (db && currentUser) {
-        const docRef = getFirestoreProdDocRef(appState.roomCode);
-        tasks.push(
-          setDoc(docRef, payload, { merge: true }).then(() => true).catch(() => false)
-        );
+        try {
+          const docRef = getFirestoreProdDocRef(appState.roomCode);
+          tasks.push(
+            setDoc(docRef, payload, { merge: true }).then(() => true).catch(() => false)
+          );
+        } catch (e) {}
       }
 
       const results = await Promise.all(tasks);
@@ -1317,42 +1249,46 @@
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const dateStr = new Date().toLocaleDateString('tr-TR');
         const timeStr = new Date().toLocaleTimeString('tr-TR');
+        const scale = 0.45;
+        const margin = 12 * scale;
+        const maxBottom = 285;
 
-        let y = 16;
-        pdf.setFontSize(14);
-        pdf.text('POSKIRAN KONFEKSIYON - TUM GUN URETIM RAPORU', 12, y);
-        y += 6;
-        pdf.setFontSize(9);
-        pdf.text(`Tarih: ${dateStr}  |  Saat: ${timeStr}  |  Senkron Kodu: ${appState.roomCode}`, 12, y);
-        y += 8;
+        let y = 16 * scale + 6;
+        pdf.setFontSize(14 * scale);
+        pdf.text('POSKIRAN KONFEKSIYON - TUM GUN URETIM RAPORU', margin, y);
+        y += 6 * scale;
+        pdf.setFontSize(9 * scale);
+        pdf.text(`Tarih: ${dateStr}  |  Saat: ${timeStr}  |  Senkron Kodu: ${appState.roomCode}  |  Olcek: %45`, margin, y);
+        y += 8 * scale;
 
         for (const deptKey of Object.keys(DEPARTMENTS)) {
           const dept = DEPARTMENTS[deptKey];
           const totals = calculateDeptTotals(deptKey);
           const rows = appState.departments[deptKey] || [];
 
-          if (y > 245) {
+          if (y > maxBottom - 12 * scale) {
             pdf.addPage();
-            y = 16;
+            y = 12;
           }
 
-          pdf.setFontSize(11);
-          pdf.text(`${dept.code} (${dept.fullName}) - Hedef: ${totals.totalTarget} | Uretilen: ${totals.totalActual} | Fark: ${formatDiffDisplay(totals.diff, totals.pct)}`, 12, y);
-          y += 5;
+          pdf.setFontSize(11 * scale);
+          pdf.text(`${dept.code} (${dept.fullName}) - Hedef: ${totals.totalTarget} | Uretilen: ${totals.totalActual} | Fark: ${formatDiffDisplay(totals.diff, totals.pct)}`, margin, y);
+          y += 5 * scale;
 
-          pdf.setFontSize(8.5);
+          pdf.setFontSize(8.5 * scale);
           rows.forEach((r) => {
-            if (y > 278) {
+            if (y > maxBottom) {
               pdf.addPage();
-              y = 16;
+              y = 12;
             }
             const rm = calculateRowMetrics(r);
-            const pName = (r.name || 'ISIMSIZ').slice(0, 26);
-            const pOp = (r.operation || '-').slice(0, 20);
-            pdf.text(`  * ${pName} | ${pOp} | Hedef: ${rm.totalTarget} | Adet: ${rm.totalActual} | Fark: ${formatDiffDisplay(rm.diff, rm.pct)}`, 12, y);
-            y += 4.5;
+            const pName = (r.name || 'ISIMSIZ').slice(0, 32);
+            const pOp = (r.operation || '-').slice(0, 26);
+            const slotsStr = r.slots.map(v => (v === null || v === undefined) ? '-' : v).join(' | ');
+            pdf.text(`  * ${pName} | ${pOp} | Saatlik: ${r.hourlyTarget} | [${slotsStr}] | Hedef: ${rm.totalTarget} | Adet: ${rm.totalActual} | Fark: ${formatDiffDisplay(rm.diff, rm.pct)}`, margin, y);
+            y += 4.5 * scale;
           });
-          y += 4;
+          y += 4 * scale;
         }
 
         const stamp = new Date().toISOString().slice(0, 10);
@@ -1401,65 +1337,6 @@
       startRestCloudPolling(val);
       await pullFromRestCloud(val, false);
       showToast(`Senkronizasyon kodu "${val}" olarak bağlandı.`);
-    };
-
-    window.openBackupModal = () => {
-      document.getElementById('backupJsonArea').value = JSON.stringify(appState, null, 2);
-      openModal('backupModal');
-    };
-
-    window.copyBackupText = () => {
-      const area = document.getElementById('backupJsonArea');
-      area.select();
-      document.execCommand('copy');
-      showToast('Veri paketi panoya kopyalandı.');
-    };
-
-    window.importFromTextarea = () => {
-      try {
-        const raw = document.getElementById('backupJsonArea').value;
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.departments) throw new Error('Geçersiz format');
-        appState.departments = normalizeDepartments(parsed.departments);
-        renderAll();
-        scheduleCloudSave();
-        closeModal('backupModal');
-        showToast('Veriler başarıyla yüklendi ve senkronize edildi.');
-      } catch (e) {
-        showToast('Hata: Geçerli bir veri paketi yapıştırın.', true);
-      }
-    };
-
-    window.downloadJsonBackup = () => {
-      const dateStr = new Date().toISOString().slice(0, 10);
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `POSKIRAN_URETIM_${dateStr}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('JSON yedek dosyası indirildi.');
-    };
-
-    window.handleFileUpload = (event) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || !parsed.departments) throw new Error('Geçersiz dosya');
-          appState.departments = normalizeDepartments(parsed.departments);
-          renderAll();
-          scheduleCloudSave();
-          closeModal('backupModal');
-          showToast('Dosyadaki üretim verileri başarıyla yüklendi.');
-        } catch (err) {
-          showToast('Dosya okunamadı. Geçerli bir POSKIRAN JSON dosyası seçin.', true);
-        }
-      };
-      reader.readAsText(file);
     };
 
     // --- 9. MODAL & TOAST YARDIMCILARI ---
